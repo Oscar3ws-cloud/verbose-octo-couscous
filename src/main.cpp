@@ -24,7 +24,7 @@ class $modify(FSPlayLayer, PlayLayer) {
 
     void setupHasCompleted() {
         PlayLayer::setupHasCompleted();
-        ParticleManager::get().attach(m_objectLayer);
+        fs::ParticleManager::get().attach(m_objectLayer);
         fs::PlayerAppearance::resetDamage();
         fs::PlayerAppearance::apply(m_player1);
         fs::PlayerAppearance::apply(m_player2);
