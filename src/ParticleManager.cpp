@@ -24,7 +24,7 @@ Preset ParticleManager::presetFor(Hit hit, Theme theme, Quality q) {
 void ParticleManager::attach(CCNode* parent) {
     detach();
     m_parent = parent;
-    fs::ParticleManager::get().attach(m_objectLayer);
+        m_pool.resize(kMax);
     for (auto& p : m_pool) {
         p.node = CCDrawNode::create();
         p.node->retain();
