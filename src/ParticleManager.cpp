@@ -24,7 +24,7 @@ Preset ParticleManager::presetFor(Hit hit, Theme theme, Quality q) {
 void ParticleManager::attach(CCNode* parent) {
     detach();
     m_parent = parent;
-    m_pool.resize(kMax);
+    fs::ParticleManager::get().attach(m_objectLayer);
     for (auto& p : m_pool) {
         p.node = CCDrawNode::create();
         p.node->retain();
@@ -49,7 +49,7 @@ void ParticleManager::burst(CCPoint pos, Hit hit, Theme theme) {
         if (p.alive) continue;
         float ang = (rand() % 360) * 0.0174533f;
         float spd = pr.speedMin + (rand() % 1000) / 1000.f * (pr.speedMax - pr.speedMin);
-        p.v = {cosf(ang) * spd, sinf(ang) * spd};
+        p.v = ccp(cosf(ang) * spd, sinf(ang) * spd);
         p.maxLife = p.life = pr.life * (0.6f + (rand() % 100) / 150.f);
         p.spin = ((rand() % 200) - 100) * 3.f;
         bool useB = (rand() % 2) == 0;
